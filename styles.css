@@ -1,0 +1,1138 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    overflow: hidden;
+    height: 100vh;
+    touch-action: manipulation;
+}
+
+#app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Header */
+.app-header {
+    background: linear-gradient(135deg, #2c5530, #4a7c59);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+    position: relative;
+}
+
+.app-header h1 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.header-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover, .control-btn:active {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Map Container */
+.map-container {
+    flex: 1;
+    position: relative;
+    background: #e0e0e0;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Bottom Panel */
+.bottom-panel {
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    padding: 16px;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+    position: relative;
+}
+
+/* Tool Selection */
+.tool-selection {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.tool-btn {
+    background: #f0f0f0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: center;
+}
+
+.tool-btn.active {
+    background: #2c5530;
+    color: white;
+    border-color: #1a3a1f;
+}
+
+.tool-btn:hover {
+    background: #e0e0e0;
+}
+
+.tool-btn.active:hover {
+    background: #1a3a1f;
+}
+
+/* Measurement Display */
+.measurement-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.measurement-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.measurement-item .label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.measurement-item span:last-child {
+    font-family: 'Courier New', monospace;
+    background: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+    min-width: 80px;
+    text-align: right;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action-btn.primary {
+    background: #2c5530;
+    color: white;
+}
+
+.action-btn.primary:hover {
+    background: #1a3a1f;
+}
+
+.action-btn.secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.action-btn.secondary:hover {
+    background: #5a6268;
+}
+
+/* Side Menu */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100vh;
+    background: white;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+    transition: right 0.3s ease;
+    z-index: 2000;
+    overflow-y: auto;
+}
+
+.side-menu.open {
+    right: 0;
+}
+
+.menu-header {
+    background: #2c5530;
+    color: white;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.menu-content {
+    padding: 20px;
+}
+
+.menu-section {
+    margin-bottom: 24px;
+}
+
+.menu-section h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #495057;
+}
+
+.menu-section label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.menu-section input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.menu-section select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 12px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: background-color 0.2s;
+}
+
+.menu-btn:hover {
+    background: #e9ecef;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    color: white;
+}
+
+.loading-overlay.hidden {
+    display: none;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    top: 80px;
+    left: 16px;
+    right: 16px;
+    z-index: 4000;
+    pointer-events: none;
+}
+
+.toast {
+    background: #2c5530;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transform: translateY(-100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast.error {
+    background: #dc3545;
+}
+
+.toast.success {
+    background: #28a745;
+}
+
+/* Map Controls */
+.leaflet-control-container .leaflet-top.leaflet-left {
+    top: 80px;
+}
+
+.leaflet-control-container .leaflet-bottom.leaflet-left {
+    bottom: 200px;
+}
+
+.leaflet-control-container .leaflet-bottom.leaflet-right {
+    bottom: 200px;
+}
+
+/* Custom Map Markers */
+.waypoint-marker {
+    background: #2c5530;
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.measurement-marker {
+    background: #dc3545;
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .app-header h1 {
+        font-size: 16px;
+    }
+    
+    .control-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+    
+    .tool-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+        min-width: 70px;
+    }
+    
+    .measurement-display {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .action-btn {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+    
+    .side-menu {
+        width: 280px;
+        right: -280px;
+    }
+}
+
+@media (max-width: 360px) {
+    .tool-selection {
+        gap: 6px;
+    }
+    
+    .tool-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+        min-width: 60px;
+    }
+    
+    .measurement-display {
+        padding: 12px;
+    }
+    
+    .measurement-item {
+        font-size: 13px;
+    }
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 5000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(2px);
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    background: #2c5530;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2c5530;
+    box-shadow: 0 0 0 3px rgba(44, 85, 48, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    transform: scale(1.2);
+}
+
+/* Search Container */
+.search-container {
+    position: relative;
+}
+
+.suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid #e9ecef;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.suggestions-dropdown.show {
+    display: block;
+}
+
+.suggestion-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f8f9fa;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.suggestion-item:hover,
+.suggestion-item.selected {
+    background-color: #f8f9fa;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-category {
+    font-weight: 600;
+    color: #6c757d;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 12px 4px;
+    background-color: #f8f9fa;
+}
+
+/* Selected Item */
+.selected-item {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #e8f5e8;
+    border: 1px solid #2c5530;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #2c5530;
+    display: none;
+}
+
+.selected-item.show {
+    display: block;
+}
+
+.selected-item .remove-selection {
+    float: right;
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    margin-left: 8px;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e9ecef;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #2c5530;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1a3a1f;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+/* Enhanced Waypoint Popup */
+.waypoint-popup {
+    min-width: 250px;
+}
+
+.waypoint-popup h4 {
+    margin: 0 0 8px 0;
+    color: #2c5530;
+    font-size: 16px;
+}
+
+.waypoint-popup .geological-data {
+    margin: 8px 0;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #2c5530;
+}
+
+.waypoint-popup .geological-data h5 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: #495057;
+}
+
+.waypoint-popup .geological-data p {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.waypoint-popup .coordinates {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #6c757d;
+    margin: 4px 0;
+}
+
+.waypoint-popup .actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+}
+
+.waypoint-popup .actions button {
+    flex: 1;
+    padding: 6px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: white;
+    color: #495057;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.waypoint-popup .actions button:hover {
+    background: #f8f9fa;
+}
+
+.waypoint-popup .actions button.edit {
+    border-color: #2c5530;
+    color: #2c5530;
+}
+
+.waypoint-popup .actions button.delete {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+/* Fold Analysis Results */
+.fold-analysis-results {
+    margin: 16px 0;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.fold-analysis-results h4 {
+    margin: 0 0 12px 0;
+    color: #2c5530;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.fold-summary {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid #2c5530;
+}
+
+.fold-summary h5 {
+    margin: 0 0 8px 0;
+    color: #495057;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fold-summary p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.fold-details {
+    margin-bottom: 16px;
+}
+
+.fold-item {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+}
+
+.fold-item h6 {
+    margin: 0 0 4px 0;
+    color: #495057;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fold-item p {
+    margin: 2px 0;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.fold-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.fold-actions .action-btn {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* Fold Visualization */
+.fold-axis {
+    stroke: #dc3545;
+    stroke-width: 3;
+    stroke-dasharray: 5,5;
+    opacity: 0.8;
+}
+
+.fold-hinge {
+    fill: #dc3545;
+    stroke: white;
+    stroke-width: 2;
+}
+
+.fold-limb {
+    stroke: #6c757d;
+    stroke-width: 2;
+    opacity: 0.7;
+}
+
+.fold-symbol {
+    font-size: 16px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.fold-symbol.anticline {
+    fill: #dc3545;
+}
+
+.fold-symbol.syncline {
+    fill: #007bff;
+}
+
+.fold-symbol.monocline {
+    fill: #28a745;
+}
+
+/* Strike and Dip Symbols */
+.strike-dip-symbol {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.strike-dip-symbol svg {
+    width: 20px;
+    height: 20px;
+}
+
+.strike-line {
+    stroke: #333;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.dip-line {
+    stroke: #333;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.dip-number {
+    font-size: 8px;
+    font-weight: bold;
+    fill: #333;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.strike-dip-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Strike and Dip Legend */
+.strike-dip-legend {
+    position: fixed;
+    bottom: 200px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    max-width: 200px;
+}
+
+.strike-dip-legend h6 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.legend-symbol {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.legend-symbol svg {
+    width: 16px;
+    height: 16px;
+}
+
+.legend-text {
+    font-size: 11px;
+    color: #555;
+}
+
+/* Geological Symbols */
+.geological-symbol {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.geological-symbol.igneous {
+    background: #dc3545;
+}
+
+.geological-symbol.sedimentary {
+    background: #ffc107;
+}
+
+.geological-symbol.metamorphic {
+    background: #6f42c1;
+}
+
+.geological-symbol.unknown {
+    background: #6c757d;
+}
+
+/* Responsive Modal */
+@media (max-width: 480px) {
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-body {
+        padding: 16px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .waypoint-popup {
+        min-width: 200px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1a1a1a;
+    }
+    
+    .bottom-panel {
+        background: #2d2d2d;
+        border-top-color: #404040;
+    }
+    
+    .measurement-display {
+        background: #3a3a3a;
+        border-color: #404040;
+    }
+    
+    .measurement-item .label {
+        color: #e0e0e0;
+    }
+    
+    .measurement-item span:last-child {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #e0e0e0;
+    }
+    
+    .tool-btn {
+        background: #3a3a3a;
+        color: #e0e0e0;
+    }
+    
+    .tool-btn:hover {
+        background: #4a4a4a;
+    }
+    
+    .side-menu {
+        background: #2d2d2d;
+    }
+    
+    .menu-section h4 {
+        color: #e0e0e0;
+    }
+    
+    .menu-section select {
+        background: #3a3a3a;
+        border-color: #404040;
+        color: #e0e0e0;
+    }
+    
+    .menu-btn {
+        background: #3a3a3a;
+        border-color: #404040;
+        color: #e0e0e0;
+    }
+    
+    .menu-btn:hover {
+        background: #4a4a4a;
+    }
+    
+    .modal-content {
+        background: #2d2d2d;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        background: #3a3a3a;
+        border-color: #404040;
+        color: #e0e0e0;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: #2c5530;
+    }
+    
+    .suggestions-dropdown {
+        background: #3a3a3a;
+        border-color: #404040;
+    }
+    
+    .suggestion-item {
+        color: #e0e0e0;
+        border-bottom-color: #404040;
+    }
+    
+    .suggestion-item:hover,
+    .suggestion-item.selected {
+        background-color: #4a4a4a;
+    }
+    
+    .suggestion-category {
+        background-color: #4a4a4a;
+        color: #b0b0b0;
+    }
+    
+    .selected-item {
+        background: #1a3a1f;
+        border-color: #2c5530;
+        color: #e0e0e0;
+    }
+    
+    .waypoint-popup .geological-data {
+        background: #3a3a3a;
+        border-left-color: #2c5530;
+    }
+    
+    .waypoint-popup .geological-data h5 {
+        color: #e0e0e0;
+    }
+    
+    .waypoint-popup .geological-data p {
+        color: #b0b0b0;
+    }
+    
+    .waypoint-popup .coordinates {
+        color: #b0b0b0;
+    }
+    
+    .waypoint-popup .actions button {
+        background: #3a3a3a;
+        border-color: #404040;
+        color: #e0e0e0;
+    }
+    
+    .waypoint-popup .actions button:hover {
+        background: #4a4a4a;
+    }
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Geological Terrain Measurement App</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+          crossorigin=""/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#2c5530">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Geo Terrain">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🗺️ <span data-en="Geo Terrain" data-pl="Geo Terrain">Geo Terrain</span></h1>
+            <div class="header-controls">
+                <button id="gps-btn" class="control-btn" title="Get Current Location" data-en-title="Get Current Location" data-pl-title="Pobierz aktualną lokalizację">
+                    📍
+                </button>
+                <button id="menu-btn" class="control-btn" title="Menu" data-en-title="Menu" data-pl-title="Menu">
+                    ☰
+                </button>
+            </div>
+        </header>
+
+        <!-- Map Container -->
+        <div id="map" class="map-container"></div>
+
+        <!-- Bottom Panel -->
+        <div id="bottom-panel" class="bottom-panel">
+            <!-- Tool Selection -->
+            <div class="tool-selection">
+                <button class="tool-btn active" data-tool="measure">
+                    📏 <span data-en="Measure" data-pl="Pomiar">Measure</span>
+                </button>
+                <button class="tool-btn" data-tool="waypoint">
+                    📍 <span data-en="Waypoint" data-pl="Punkt">Waypoint</span>
+                </button>
+                <button class="tool-btn" data-tool="bearing">
+                    🧭 <span data-en="Bearing" data-pl="Azymut">Bearing</span>
+                </button>
+                <button class="tool-btn" data-tool="area">
+                    📐 <span data-en="Area" data-pl="Powierzchnia">Area</span>
+                </button>
+                <button class="tool-btn" data-tool="fold">
+                    🏔️ <span data-en="Fold Analysis" data-pl="Analiza fałdów">Fold Analysis</span>
+                </button>
+            </div>
+
+            <!-- Measurement Display -->
+            <div id="measurement-display" class="measurement-display">
+                <div class="measurement-item">
+                    <span class="label">Lat:</span>
+                    <span id="latitude">--</span>
+                </div>
+                <div class="measurement-item">
+                    <span class="label">Lng:</span>
+                    <span id="longitude">--</span>
+                </div>
+                <div class="measurement-item">
+                    <span class="label">Distance:</span>
+                    <span id="distance">--</span>
+                </div>
+                <div class="measurement-item">
+                    <span class="label">Bearing:</span>
+                    <span id="bearing">--</span>
+                </div>
+            </div>
+
+            <!-- Fold Analysis Results -->
+            <div id="fold-analysis-results" class="fold-analysis-results" style="display: none;">
+                <h4>🏔️ Fold Analysis Results</h4>
+                <div id="fold-summary" class="fold-summary"></div>
+                <div id="fold-details" class="fold-details"></div>
+                <div class="fold-actions">
+                    <button id="clear-fold-analysis" class="action-btn secondary">
+                        🗑️ Clear Analysis
+                    </button>
+                    <button id="export-fold-data" class="action-btn primary">
+                        📊 Export Fold Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="clear-btn" class="action-btn secondary">
+                    🗑️ Clear
+                </button>
+                <button id="export-btn" class="action-btn primary">
+                    📤 Export
+                </button>
+            </div>
+        </div>
+
+        <!-- Side Menu -->
+        <div id="side-menu" class="side-menu">
+            <div class="menu-header">
+                <h3>Settings</h3>
+                <button id="close-menu-btn" class="close-btn">✕</button>
+            </div>
+            <div class="menu-content">
+                <div class="menu-section">
+                    <h4>Map Settings</h4>
+                    <label>
+                        <input type="checkbox" id="show-grid" checked>
+                        Show Grid
+                    </label>
+                    <label>
+                        <input type="checkbox" id="show-scale" checked>
+                        Show Scale
+                    </label>
+                </div>
+                <div class="menu-section">
+                    <h4>Units</h4>
+                    <select id="distance-unit">
+                        <option value="meters">Meters</option>
+                        <option value="feet">Feet</option>
+                        <option value="kilometers">Kilometers</option>
+                        <option value="miles">Miles</option>
+                    </select>
+                </div>
+                <div class="menu-section">
+                    <h4>Data</h4>
+                    <button id="import-btn" class="menu-btn">📥 Import Data</button>
+                    <button id="clear-data-btn" class="menu-btn">🗑️ Clear All Data</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- Geological Data Modal -->
+        <div id="geological-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Geological Data</h3>
+                    <button id="close-geological-modal" class="close-btn">✕</button>
+                </div>
+                <div class="modal-body">
+                    <form id="geological-form">
+                        <div class="form-group">
+                            <label for="waypoint-name">Waypoint Name:</label>
+                            <input type="text" id="waypoint-name" placeholder="Enter waypoint name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lithology-search">Lithology:</label>
+                            <div class="search-container">
+                                <input type="text" id="lithology-search" placeholder="Search for rock type..." autocomplete="off">
+                                <div id="lithology-suggestions" class="suggestions-dropdown"></div>
+                            </div>
+                            <div id="selected-lithology" class="selected-item"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="strike" data-en="Strike (°):" data-pl="Strike (°):">Strike (°):</label>
+                                <input type="number" id="strike" min="0" max="360" placeholder="0-360">
+                            </div>
+                            <div class="form-group">
+                                <label for="dip-angle" data-en="Dip Angle (°):" data-pl="Kąt nachylenia (°):">Dip Angle (°):</label>
+                                <input type="number" id="dip-angle" min="0" max="90" placeholder="0-90">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="attitude-method" data-en="Measurement Method:" data-pl="Metoda pomiaru:">Measurement Method:</label>
+                                <select id="attitude-method">
+                                    <option value="compass" data-en="Compass" data-pl="Kompas">Compass</option>
+                                    <option value="clinometer" data-en="Clinometer" data-pl="Klinometr">Clinometer</option>
+                                    <option value="estimated" data-en="Estimated" data-pl="Szacunkowy">Estimated</option>
+                                    <option value="gps" data-en="GPS" data-pl="GPS">GPS</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="language" data-en="Language:" data-pl="Język:">Language:</label>
+                                <select id="language">
+                                    <option value="en" data-en="English" data-pl="Angielski">English</option>
+                                    <option value="pl" data-en="Polish" data-pl="Polski">Polish</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Description:</label>
+                            <textarea id="description" rows="3" placeholder="Additional geological observations..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sample-collected">Sample Collected:</label>
+                            <input type="checkbox" id="sample-collected">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" id="cancel-geological" class="btn-secondary">Cancel</button>
+                            <button type="submit" class="btn-primary">Save Waypoint</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strike and Dip Legend -->
+        <div id="strike-dip-legend" class="strike-dip-legend" style="display: none;">
+            <h6>Strike & Dip Symbols</h6>
+            <div class="legend-item">
+                <div class="legend-symbol">
+                    <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="2" y1="10" x2="18" y2="10" class="strike-line" />
+                        <line x1="10" y1="10" x2="10" y2="6" class="dip-line" />
+                        <text x="10" y="4" class="dip-number">30</text>
+                    </svg>
+                </div>
+                <div class="legend-text">Strike line (longer)<br>Dip line (shorter)<br>Number = dip angle</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-symbol">
+                    <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="10" y1="2" x2="10" y2="18" class="strike-line" />
+                        <line x1="10" y1="10" x2="14" y2="10" class="dip-line" />
+                        <text x="10" y="4" class="dip-number">45</text>
+                    </svg>
+                </div>
+                <div class="legend-text">Example: Strike 0°<br>Dip 45° East</div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+            crossorigin=""></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
